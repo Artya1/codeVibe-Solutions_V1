@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Images - CodeVibe Solutions</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-card {
+            width: 300px;
+            height: 200px;
+            margin: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: relative;
+            display: inline-block;
+        }
+        .image-bg {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.4);
+        }
+        .content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: white;
+            font-weight: bold;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+    </style>
+</head>
+<body>
+    <h1>CodeVibe Solutions - Image Test</h1>
+    
+    <h2>Testing Image Loading</h2>
+    
+    <div class="test-card">
+        <div class="image-bg" style="background-image: url('frontend/images/codevibe-junior.jpg')">
+            <div class="overlay"></div>
+            <div class="content">
+                <div>CodeVibe Junior</div>
+                <small>Young Coder Image</small>
+            </div>
+        </div>
+    </div>
+    
+    <div class="test-card">
+        <div class="image-bg" style="background-image: url('frontend/images/aws-conference.jpg')">
+            <div class="overlay"></div>
+            <div class="content">
+                <div>AWS Certifications</div>
+                <small>Conference Image</small>
+            </div>
+        </div>
+    </div>
+    
+    <h2>Instructions</h2>
+    <div class="status error">
+        <strong>Images Not Found:</strong> Please add your images to the <code>frontend/images/</code> folder:
+        <ul>
+            <li><code>codevibe-junior.jpg</code> - The young person coding image</li>
+            <li><code>aws-conference.jpg</code> - The AWS conference image</li>
+        </ul>
+    </div>
+    
+    <div class="status success">
+        <strong>How to Add Images:</strong>
+        <ol>
+            <li>Save the first image (young person coding) as <code>frontend/images/codevibe-junior.jpg</code></li>
+            <li>Save the second image (AWS conference) as <code>frontend/images/aws-conference.jpg</code></li>
+            <li>Refresh this page to test</li>
+            <li>Run the main website to see them in action</li>
+        </ol>
+    </div>
+    
+    <script>
+        // Test if images are loading
+        function testImage(src, name) {
+            const img = new Image();
+            img.onload = function() {
+                console.log(`✅ ${name} image loaded successfully`);
+            };
+            img.onerror = function() {
+                console.log(`❌ ${name} image failed to load`);
+            };
+            img.src = src;
+        }
+        
+        testImage('frontend/images/codevibe-junior.jpg', 'CodeVibe Junior');
+        testImage('frontend/images/aws-conference.jpg', 'AWS Conference');
+    </script>
+</body>
+</html>

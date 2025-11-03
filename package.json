@@ -1,0 +1,34 @@
+{
+  "name": "codevibe-solutions",
+  "version": "1.0.0",
+  "description": "CodeVibe Solutions - Where young minds and tech aspirations flourish in the AI era!",
+  "main": "frontend/index.html",
+  "scripts": {
+    "start": "python start-full-platform.py",
+    "dev": "python backend/app.py",
+    "build": "echo 'Static site - no build needed'",
+    "test": "python -m pytest tests/",
+    "deploy:vercel": "vercel --prod",
+    "deploy:netlify": "netlify deploy --prod --dir=frontend"
+  },
+  "keywords": [
+    "coding-education",
+    "ai-learning",
+    "programming-courses",
+    "genai",
+    "aws-certification",
+    "web-development",
+    "python",
+    "javascript"
+  ],
+  "author": "Kapil Bawane",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kapilbawane/codeVibe-Solutions.git"
+  },
+  "homepage": "https://github.com/kapilbawane/codeVibe-Solutions#readme",
+  "bugs": {
+    "url": "https://github.com/kapilbawane/codeVibe-Solutions/issues"
+  }
+}

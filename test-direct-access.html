@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeVibe Solutions - Direct Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <div class="container mx-auto px-4 py-8">
+        <h1 class="text-3xl font-bold text-center mb-8">CodeVibe Solutions - Test</h1>
+        
+        <div class="mb-6 text-center">
+            <button onclick="testConnection()" class="bg-blue-500 text-white px-6 py-2 rounded mr-4">Test Backend Connection</button>
+            <button onclick="loadPrograms()" class="bg-green-500 text-white px-6 py-2 rounded">Load Programs</button>
+        </div>
+        
+        <div id="status" class="mb-6 p-4 rounded bg-white shadow">
+            <h3 class="font-bold mb-2">Status:</h3>
+            <div id="status-text">Ready to test...</div>
+        </div>
+        
+        <div class="mb-6">
+            <h3 class="text-xl font-bold mb-4">Filter Programs:</h3>
+            <div class="flex gap-2 mb-4">
+                <button onclick="filterPrograms('all')" class="px-4 py-2 bg-gray-200 rounded">All</button>
+                <button onclick="filterPrograms('coding')" class="px-4 py-2 bg-purple-500 text-white rounded">Coding</button>
+                <button onclick="filterPrograms('genai')" class="px-4 py-2 bg-indigo-500 text-white rounded">GenAI</button>
+                <button onclick="filterPrograms('aws')" class="px-4 py-2 bg-orange-500 text-white rounded">AWS</button>
+            </div>
+        </div>
+        
+        <div id="programs" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Programs will be loaded here -->
+        </div>
+    </div>
+
+    <script>
+        let allPrograms = [];
+        
+        // Hardcoded programs data (fallback if API doesn't work)
+        const fallbackPrograms = [
+            {
+                id: 1,
+                name: "CodeVibe Junior",
+                description: "Game-based coding for kids 7-14",
+                age_range: "7-14",
+                duration: "12 weeks",
+                level: "Beginner",
+                technologies: ["Scratch", "Python", "Game Development"],
+                price: 299
+            },
+            {
+                id: 2,
+                name: "Full Stack Bootcamp",
+                description: "Intensive 16-week career-focused program",
+                age_range: "18+",
+                duration: "16 weeks",
+                level: "Intermediate to Advanced",
+                technologies: ["React", "Node.js", "Python", "PostgreSQL", "AWS"],
+                price: 12999
+            },
+            {
+                id: 3,
+                name: "AI & Machine Learning Track",
+                description: "Master AI/ML with hands-on projects",
+                age_range: "16+",
+                duration: "20 weeks",
+                level: "Advanced",
+                technologies: ["Python", "TensorFlow", "PyTorch", "OpenAI", "AWS"],
+                price: 15999
+            },
+            {
+                id: 4,
+                name: "GenAI Mastery Program",
+                description: "Code Smarter, Build Faster: Your GenAI Advantage - Master AI-powered development",
+                age_range: "16+",
+                duration: "14 weeks",
+                level: "Intermediate to Advanced",
+                technologies: ["ChatGPT", "GitHub Copilot", "Claude", "Prompt Engineering", "AI-Assisted Coding"],
+                price: 2499,
+                is_genai: true
+            },
+            {
+                id: 5,
+                name: "AI-Powered Full Stack Development",
+                description: "Build modern applications with AI assistance and automation",
+                age_range: "18+",
+                duration: "16 weeks",
+                level: "Advanced",
+                technologies: ["React", "Node.js", "AI APIs", "Automated Testing", "AI Code Generation"],
+                price: 3299,
+                is_genai: true
+            },
+            {
+                id: 6,
+                name: "Prompt Engineering & AI Integration",
+                description: "Master the art of AI communication and integration",
+                age_range: "16+",
+                duration: "8 weeks",
+                level: "Intermediate",
+                technologies: ["Prompt Design", "API Integration", "LangChain", "Vector Databases", "RAG Systems"],
+                price: 1899,
+                is_genai: true
+            },
+            {
+                id: 7,
+                name: "CodeVibe AWS Certifications",
+                description: "Complete AWS certification training program - 7 certifications available",
+                age_range: "18+",
+                duration: "6-12 weeks",
+                level: "Intermediate to Advanced",
+                technologies: ["AWS Cloud", "Solutions Architecture", "DevOps", "Security", "Machine Learning"],
+                price: 1799,
+                is_aws_bundle: true,
+                certification: "Multiple AWS Certifications Available"
+            }
+        ];
+        
+        async function testConnection() {
+            const statusText = document.getElementById('status-text');
+            statusText.innerHTML = 'Testing backend connection...';
+            
+            try {
+                const response = await fetch('http://localhost:5002/api/programs');
+                if (response.ok) {
+                    const data = await response.json();
+                    statusText.innerHTML = `✅ Backend connected! Found ${data.programs.length} programs.`;
+                    allPrograms = data.programs;
+                } else {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+            } catch (error) {
+                statusText.innerHTML = `❌ Backend connection failed: ${error.message}<br>Using fallback data instead.`;
+                allPrograms = fallbackPrograms;
+            }
+        }
+        
+        async function loadPrograms() {
+            if (allPrograms.length === 0) {
+                await testConnection();
+            }
+            displayPrograms(allPrograms);
+        }
+        
+        function filterPrograms(category) {
+            let filtered = allPrograms;
+            
+            if (category === 'coding') {
+                filtered = allPrograms.filter(p => !p.is_genai && !p.is_aws_bundle && !p.certification);
+            } else if (category === 'genai') {
+                filtered = allPrograms.filter(p => p.is_genai);
+            } else if (category === 'aws') {
+                filtered = allPrograms.filter(p => p.is_aws_bundle || p.certification);
+            }
+            
+            displayPrograms(filtered);
+            document.getElementById('status-text').innerHTML = `Showing ${filtered.length} programs in category: ${category}`;
+        }
+        
+        function displayPrograms(programs) {
+            const container = document.getElementById('programs');
+            
+            container.innerHTML = programs.map(program => {
+                const isGenAI = program.is_genai;
+                const isAWS = program.is_aws_bundle || program.certification;
+                const cardColor = isGenAI ? 'border-indigo-500' : isAWS ? 'border-orange-500' : 'border-purple-500';
+                const priceColor = isGenAI ? 'text-indigo-600' : isAWS ? 'text-orange-600' : 'text-purple-600';
+                
+                return `
+                    <div class="bg-white rounded-lg shadow-lg border-2 ${cardColor} p-6">
+                        <div class="mb-4">
+                            ${isGenAI ? '<span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded">GenAI</span>' : ''}
+                            ${isAWS ? '<span class="bg-orange-100 text-orange-800 text-xs px-2 py-1 rounded">AWS</span>' : ''}
+                            <span class="bg-gray-100 text-gray-800 text-xs px-2 py-1 rounded ml-1">${program.level}</span>
+                        </div>
+                        
+                        <h3 class="text-xl font-bold mb-2">${program.name}</h3>
+                        <p class="text-gray-600 mb-4">${program.description}</p>
+                        
+                        <div class="mb-4">
+                            <p class="text-sm text-gray-500 mb-2">
+                                <i class="fas fa-clock mr-1"></i>${program.duration} | 
+                                <i class="fas fa-users mr-1"></i>${program.age_range}
+                            </p>
+                            <div class="flex flex-wrap gap-1">
+                                ${program.technologies.map(tech => 
+                                    `<span class="bg-gray-100 text-gray-700 text-xs px-2 py-1 rounded">${tech}</span>`
+                                ).join('')}
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-between items-center">
+                            <div class="text-2xl font-bold ${priceColor}">
+                                $${program.price.toLocaleString()}
+                            </div>
+                            <button class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+                                Enroll Now
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        // Auto-load programs on page load
+        window.onload = function() {
+            loadPrograms();
+        };
+    </script>
+</body>
+</html>
