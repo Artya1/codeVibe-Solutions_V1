@@ -4,6 +4,20 @@ const API_BASE_URL = 'http://localhost:5002/api';
 // Global programs data
 let allPrograms = [];
 
+// Get program page URL
+function getProgramPageUrl(programId) {
+    const pageMap = {
+        1: 'kids.html', // CodeVibe Junior - redirect to kids page
+        2: 'fullstack-program.html',
+        3: 'ai-ml-program.html',
+        4: 'genai-program.html',
+        5: 'ai-fullstack-program.html',
+        6: 'prompt-engineering-program.html',
+        7: 'aws-certifications.html'
+    };
+    return pageMap[programId] || 'index.html';
+}
+
 // Load programs on page load
 document.addEventListener('DOMContentLoaded', function() {
     loadPrograms();
@@ -24,9 +38,21 @@ async function loadPrograms() {
             allPrograms = data.programs;
             console.log(`Loaded ${allPrograms.length} programs:`, allPrograms.map(p => p.name));
             
-            // Ensure "All Programs" tab is active and display all programs
-            setActiveFilter('all');
-            displayPrograms(allPrograms);
+            // Filter programs based on current page
+            let programsToDisplay = allPrograms;
+            const currentPage = window.location.pathname.split('/').pop();
+            
+            if (currentPage === 'professionals.html') {
+                programsToDisplay = allPrograms.filter(p => p.id !== 1);
+                setActiveFilter('professional');
+            } else if (currentPage === 'kids.html') {
+                programsToDisplay = allPrograms.filter(p => p.id === 1);
+                // No filter tabs for kids page
+            } else {
+                setActiveFilter('all');
+            }
+            
+            displayPrograms(programsToDisplay);
         }
     } catch (error) {
         console.error('Error loading programs:', error);
@@ -60,7 +86,7 @@ function filterPrograms(category) {
     let filteredPrograms = allPrograms;
     
     if (category === 'coding') {
-        filteredPrograms = allPrograms.filter(program => !program.certification && !program.is_aws_bundle && !program.is_genai);
+        filteredPrograms = allPrograms.filter(program => !program.certification && !program.is_aws_bundle && !program.is_genai && program.id !== 1);
         console.log(`Coding programs found: ${filteredPrograms.length}`);
     } else if (category === 'genai') {
         filteredPrograms = allPrograms.filter(program => program.is_genai);
@@ -68,6 +94,9 @@ function filterPrograms(category) {
     } else if (category === 'aws') {
         filteredPrograms = allPrograms.filter(program => program.certification || program.is_aws_bundle);
         console.log(`AWS programs found: ${filteredPrograms.length}`);
+    } else if (category === 'professional') {
+        filteredPrograms = allPrograms.filter(program => program.id !== 1);
+        console.log(`Professional programs found: ${filteredPrograms.length}`);
     } else {
         console.log(`Showing all programs: ${filteredPrograms.length}`);
     }
@@ -185,10 +214,10 @@ function displayPrograms(programs) {
                     <div class="text-2xl font-bold ${(isAWSBundle || isAWSCert) ? 'text-orange-600' : program.is_genai ? 'text-indigo-600' : 'text-purple-600'}">
                         ${isAWSBundle ? 'Starting at $' : '$'}${program.price.toLocaleString()}
                     </div>
-                    <button onclick="${isAWSBundle ? `showAWSCertifications(${program.id})` : `enrollInProgram(${program.id})`}" 
-                            class="${(isAWSBundle || isAWSCert) ? 'bg-orange-600 hover:bg-orange-700' : program.is_genai ? 'bg-indigo-600 hover:bg-indigo-700' : 'bg-purple-600 hover:bg-purple-700'} text-white px-4 py-2 rounded-lg transition">
-                        ${isAWSBundle ? 'View Details' : 'Enroll Now'}
-                    </button>
+                    <a href="${getProgramPageUrl(program.id)}" 
+                            class="${(isAWSBundle || isAWSCert) ? 'bg-orange-600 hover:bg-orange-700' : program.is_genai ? 'bg-indigo-600 hover:bg-indigo-700' : 'bg-purple-600 hover:bg-purple-700'} text-white px-4 py-2 rounded-lg transition inline-block">
+                        ${isAWSBundle ? 'View Details' : 'Learn More'}
+                    </a>
                 </div>
             </div>
         </div>
@@ -693,7 +722,7 @@ function showWhyChooseCodeVibe() {
                             <i class="fas fa-briefcase text-2xl text-yellow-600"></i>
                         </div>
                         <h3 class="text-xl font-semibold mb-3 text-yellow-800">Career Support</h3>
-                        <p class="text-gray-600">Job placement assistance included with resume reviews, interview prep, and direct connections to hiring partners. 94% job placement rate!</p>
+                        <p class="text-gray-600">Our graduates work at Amazon, Google, Microsoft, and other leading tech companies. Get the skills and experience needed to join the world's top technology organizations.</p>
                     </div>
                 </div>
                 
@@ -704,7 +733,7 @@ function showWhyChooseCodeVibe() {
                     <div class="grid md:grid-cols-4 gap-4 text-center">
                         <div>
                             <div class="text-2xl font-bold text-purple-600">94%</div>
-                            <div class="text-sm text-gray-600">Job Placement Rate</div>
+                            <div class="text-sm text-gray-600">Industry Recognition</div>
                         </div>
                         <div>
                             <div class="text-2xl font-bold text-blue-600">92%</div>

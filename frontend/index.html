@@ -130,30 +130,71 @@
                 </p>
             </div>
 
-            <!-- Program Filter Tabs -->
-            <div class="flex justify-center mb-8">
-                <div class="bg-gray-100 rounded-lg p-1 inline-flex flex-wrap">
-                    <button onclick="filterPrograms('all')" id="filter-all" 
-                            class="px-6 py-2 rounded-md text-sm font-medium transition bg-white text-gray-900 shadow-sm">
-                        All Programs
-                    </button>
-                    <button onclick="filterPrograms('coding')" id="filter-coding"
-                            class="px-6 py-2 rounded-md text-sm font-medium transition text-gray-500 hover:text-gray-900">
-                        Coding & Development
-                    </button>
-                    <button onclick="filterPrograms('genai')" id="filter-genai"
-                            class="px-6 py-2 rounded-md text-sm font-medium transition text-gray-500 hover:text-gray-900">
-                        <i class="fas fa-robot mr-1"></i>GenAI Programs
-                    </button>
-                    <button onclick="filterPrograms('aws')" id="filter-aws"
-                            class="px-6 py-2 rounded-md text-sm font-medium transition text-gray-500 hover:text-gray-900">
-                        <i class="fab fa-aws mr-1"></i>AWS Certifications
-                    </button>
+            <!-- Program Categories -->
+            <div class="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto">
+                <!-- Professionals Section -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                    <div class="gradient-bg p-8 text-white">
+                        <i class="fas fa-briefcase text-4xl mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-2">For Professionals</h3>
+                        <p class="text-purple-100">Career advancement programs for working professionals and career changers</p>
+                    </div>
+                    <div class="p-8">
+                        <ul class="space-y-3 mb-6">
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-3"></i>
+                                <span>Full Stack Bootcamp</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-3"></i>
+                                <span>AI & Machine Learning Track</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-3"></i>
+                                <span>GenAI Programs</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-3"></i>
+                                <span>AWS Certifications</span>
+                            </li>
+                        </ul>
+                        <a href="professionals.html" class="block w-full bg-purple-600 text-white text-center py-3 rounded-lg hover:bg-purple-700 transition">
+                            Explore Professional Programs
+                        </a>
+                    </div>
                 </div>
-            </div>
 
-            <div id="programs-container" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Programs will be loaded here via JavaScript -->
+                <!-- Kids Section -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                    <div class="junior-coding-bg p-8 text-white">
+                        <i class="fas fa-child text-4xl mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-2">For Kids (8-18)</h3>
+                        <p class="text-purple-100">Get a headstart in coding with fun, game-based learning</p>
+                    </div>
+                    <div class="p-8">
+                        <ul class="space-y-3 mb-6">
+                            <li class="flex items-center">
+                                <i class="fas fa-gamepad text-blue-500 mr-3"></i>
+                                <span>CodeVibe Junior</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-puzzle-piece text-blue-500 mr-3"></i>
+                                <span>Game-Based Learning</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-users text-blue-500 mr-3"></i>
+                                <span>Age-Appropriate Curriculum</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-trophy text-blue-500 mr-3"></i>
+                                <span>Fun Challenges & Badges</span>
+                            </li>
+                        </ul>
+                        <a href="kids.html" class="block w-full bg-blue-600 text-white text-center py-3 rounded-lg hover:bg-blue-700 transition">
+                            Explore Kids Programs
+                        </a>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
