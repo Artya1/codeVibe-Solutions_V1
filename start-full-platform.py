@@ -8,6 +8,7 @@ import subprocess
 import webbrowser
 import time
 import os
+import sys
 import threading
 import http.server
 import socketserver
@@ -15,13 +16,13 @@ import socketserver
 def start_backend():
     """Start the Flask backend server"""
     print("🚀 Starting backend server on port 5002...")
-    os.chdir("backend")
-    subprocess.run([sys.executable, "app.py"])
+    backend_path = os.path.join(os.path.dirname(__file__), "backend")
+    subprocess.run([sys.executable, "app.py"], cwd=backend_path)
 
 def start_frontend_server():
     """Start a simple HTTP server for the frontend"""
     print("🌐 Starting frontend server on port 8000...")
-    os.chdir("frontend")
+    frontend_path = os.path.join(os.path.dirname(__file__), "frontend")
     
     class MyHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
         def end_headers(self):
@@ -30,6 +31,8 @@ def start_frontend_server():
             self.send_header('Access-Control-Allow-Headers', 'Content-Type')
             super().end_headers()
     
+    # Change to frontend directory for serving files
+    os.chdir(frontend_path)
     with socketserver.TCPServer(("", 8000), MyHTTPRequestHandler) as httpd:
         print("Frontend server running at http://localhost:8000")
         httpd.serve_forever()
